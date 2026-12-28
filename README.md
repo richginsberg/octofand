@@ -159,6 +159,10 @@ overwrites manual settings at its next poll.
 
 The watchdog stays in whatever mode it was left in (off, by default).
 
+## License
+
+[MIT](LICENSE).
+
 ## Credits
 
 Protocol worked out for interoperability from the vendor's publicly shipped

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+
+# Third-party downloads used for the analysis (vendor binaries, firmware,
+# community repos). Not redistributed here; see re/README.md to fetch them.
+vendor/
+
+# Output derived from the vendor's binaries and firmware
+re/*.asm
+re/*.bin
+re/*.c
+re/*.json

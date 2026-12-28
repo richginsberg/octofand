@@ -1,0 +1,22 @@
+[Unit]
+Description=Octominer fan controller daemon (watchdog, fan curves, display)
+Documentation=file:///usr/local/share/doc/octofand/README.md
+DefaultDependencies=no
+After=systemd-udevd.service local-fs.target
+Before=shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/octofand run
+Restart=always
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+# hardening: only needs the USB device node, /sys and (optionally) nvidia-smi
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=sysinit.target
